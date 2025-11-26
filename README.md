@@ -18,39 +18,16 @@ This app is designed for use **inside Ledger Live's Discover tab**, leveraging L
 
 ## 📁 Project Structure
 
-ledger-smart/
-├── manifest.json                # Ledger Live app manifest: metadata, permissions, whitelisted domains
-├── package.json                 # npm scripts & dependencies
-├── tsconfig.json                # TypeScript compiler settings
-├── next.config.js               # Next.js custom config (if needed)
-├── tailwind.config.js           # Tailwind CSS setup (content paths, theme extensions)
-├── postcss.config.js            # PostCSS plugin config (enables Tailwind)
-├── public/                      # Static assets  
-│   ├── assets/                  # Ledger UI fonts (copied from @ledgerhq/react-ui/assets/fonts)  
-│   └── icons/                   # Crypto & UI icons (ETH, SOL, lock, eye, etc.)  
-├── pages/                       # Next.js routes  
-│   ├── _app.tsx                 # Wraps app in Ledger StyleProvider + global CSS  
-│   └── index.tsx                # Dashboard: Ledger + external account lists  
-├── components/                  # Reusable UI components (using Ledger UI primitives)  
-│   ├── LedgerAccountList.tsx    # Renders the list of user’s Ledger Live accounts  
-│   ├── ExternalAccountList.tsx  # Renders the list of added watch‑only addresses  
-│   ├── AddExternalForm.tsx      # Form to input a new external address  
-│   ├── PortfolioSummary.tsx     # Shows total balances & % secured by Ledger  
-│   └── TransactionHistory.tsx   # Displays recent transactions for any account  
-├── integrations/                # Blockchain‑specific data logic  
-│   ├── ethereum.ts              # Functions to fetch ETH balance & txs (Ethers.js + Etherscan)  
-│   ├── solana.ts                # Functions to fetch SOL balance & txs (Solana Web3.js)  
-│   └── bitcoin.ts               # (Optional) BTC xPub balance & txs via Blockonomics or similar  
-├── hooks/                       # Custom React hooks  
-│   ├── useLedgerAccounts.ts     # Wraps `useAccounts()` + formats data  
-│   └── useExternalAccounts.ts   # Manages external accounts state + triggers fetch calls  
-├── utils/                       # Helpers & API wrappers  
-│   ├── format.ts                # Format balances & truncate addresses  
-│   ├── conversions.ts           # Unit converters (wei↔ETH, lamports↔SOL)  
-│   └── api.ts                   # HTTP fetch wrappers (Etherscan, Solana RPC, etc.)  
-├── styles/                      # Tailwind & any component overrides  
-│   └── globals.css              # Imports Tailwind base/components/utilities  
-└── .eslintrc.json               # ESLint rules & Next.js lint config  
+- `pages/` — Next.js routes (`_app.tsx` for providers, `index.tsx` for the dashboard)
+- `components/` — UI broken into accounts, assets, portfolio, ui sections, and helpers
+- `context/` — shared React state for the portfolio view
+- `hooks/` — data-fetching and formatting hooks (Ledger + external accounts)
+- `integrations/` — chain-specific fetchers for BTC/ETH/SOL balances and txs
+- `utils/` — shared helpers (API wrapper, formatting, conversions)
+- `styles/` — Tailwind globals and overrides
+- `public/` — static assets (ads, SVGs, placeholders for fonts/icons)
+
+See `tree.txt` for the full, up-to-date repository map.
 
 --
 
@@ -108,4 +85,4 @@ Ledger Smart bridges the gap between cold storage and active awareness. It allow
 
 ✨ Credits
 
-Built during Ledger hackathon 2025 by Steven Pajewski, leveraging the excellent open source tools and information provided by Ledger.
+Built during Ledger hackathon 2025 by Steven Pajewski (Developer) with teammate Benton Bajorek (sounding board, and presentation support), leveraging the excellent open source tools and information provided by Ledger.

@@ -1,33 +1,90 @@
 ledger-smart/
-├── manifest.json                # Ledger Live app manifest: metadata, permissions, whitelisted domains
-├── package.json                 # npm scripts & dependencies
+├── README.md                    # Project overview, setup, and usage
+├── manifest.json                # Ledger Live app manifest (metadata, permissions, whitelist)
+├── package.json                 # Scripts and dependencies
+├── package-lock.json            # Locked dependency graph
 ├── tsconfig.json                # TypeScript compiler settings
-├── next.config.js               # Next.js custom config (if needed)
-├── tailwind.config.js           # Tailwind CSS setup (content paths, theme extensions)
-├── postcss.config.js            # PostCSS plugin config (enables Tailwind)
-├── public/                      # Static assets  
-│   ├── assets/                  # Ledger UI fonts (copied from @ledgerhq/react-ui/assets/fonts)  
-│   └── icons/                   # Crypto & UI icons (ETH, SOL, lock, eye, etc.)  
-├── pages/                       # Next.js routes  
-│   ├── _app.tsx                 # Wraps app in Ledger StyleProvider + global CSS  
-│   └── index.tsx                # Dashboard: Ledger + external account lists  
-├── components/                  # Reusable UI components (using Ledger UI primitives)  
-│   ├── LedgerAccountList.tsx    # Renders the list of user’s Ledger Live accounts  
-│   ├── ExternalAccountList.tsx  # Renders the list of added watch‑only addresses  
-│   ├── AddExternalForm.tsx      # Form to input a new external address  
-│   ├── PortfolioSummary.tsx     # Shows total balances & % secured by Ledger  
-│   └── TransactionHistory.tsx   # Displays recent transactions for any account  
-├── integrations/                # Blockchain‑specific data logic  
-│   ├── ethereum.ts              # Functions to fetch ETH balance & txs (Ethers.js + Etherscan)  
-│   ├── solana.ts                # Functions to fetch SOL balance & txs (Solana Web3.js)  
-│   └── bitcoin.ts               # (Optional) BTC xPub balance & txs via Blockonomics or similar  
-├── hooks/                       # Custom React hooks  
-│   ├── useLedgerAccounts.ts     # Wraps `useAccounts()` + formats data  
-│   └── useExternalAccounts.ts   # Manages external accounts state + triggers fetch calls  
-├── utils/                       # Helpers & API wrappers  
-│   ├── format.ts                # Format balances & truncate addresses  
-│   ├── conversions.ts           # Unit converters (wei↔ETH, lamports↔SOL)  
-│   └── api.ts                   # HTTP fetch wrappers (Etherscan, Solana RPC, etc.)  
-├── styles/                      # Tailwind & any component overrides  
-│   └── globals.css              # Imports Tailwind base/components/utilities  
-└── .eslintrc.json               # ESLint rules & Next.js lint config  
+├── next.config.js               # Next.js config
+├── tailwind.config.js           # Tailwind setup (content paths, theme extensions)
+├── postcss.config.js            # CommonJS PostCSS plugins
+├── postcss.config.mjs           # ESM PostCSS config (for Next.js)
+├── eslint.config.mjs            # ESLint rules and Next.js lint config
+├── next-env.d.ts                # Next.js type augmentations
+├── tree.txt                     # Repository map (this file)
+├── .env.local                   # Local environment variables (wallet API keys, etc.)
+├── pages/                       # Next.js routes
+│   ├── _app.tsx                 # App wrapper with Ledger UI provider and globals
+│   └── index.tsx                # Main dashboard view
+├── components/                  # Reusable UI blocks
+│   ├── LatestOperations.tsx     # Recent Ledger operations feed
+│   ├── TransactionHistory.tsx   # Combined transaction list component
+│   ├── accounts/                # Account selection + onboarding flows
+│   │   ├── AddExternalForm.tsx
+│   │   ├── AllAccountList.tsx
+│   │   ├── ExternalAccountList.tsx
+│   │   ├── LedgerAccountList.tsx
+│   │   ├── StepAddNickname.tsx
+│   │   ├── StepAddNonLedgerWallet.tsx
+│   │   ├── StepChooseAccountType.tsx
+│   │   ├── StepConfirmWallets.tsx
+│   │   ├── WalletsStepper.tsx
+│   │   └── index.ts
+│   ├── assets/                  # Asset-level details and modals
+│   │   ├── AssetAllocation.tsx
+│   │   ├── AssetDetails.tsx
+│   │   └── AssetDetailsModal.tsx
+│   ├── portfolio/               # Portfolio layout and metrics
+│   │   ├── Portfolio.tsx
+│   │   ├── PortfolioChart.tsx
+│   │   ├── PortfolioFilter.tsx
+│   │   ├── PortfolioSummary.tsx
+│   │   └── index.ts
+│   ├── ui/                      # General UI sections and modals
+│   │   ├── ActionBar.tsx
+│   │   ├── AdsSection.tsx
+│   │   ├── BuySell.tsx
+│   │   ├── CardButton.tsx
+│   │   ├── ConfirmDialog.tsx
+│   │   ├── Earn.tsx
+│   │   ├── PortfolioGrid.tsx
+│   │   ├── PortfolioSection.tsx
+│   │   ├── Swap.tsx
+│   │   ├── TCSection.tsx
+│   │   ├── TrendSection.tsx
+│   │   ├── Wallets.tsx
+│   │   ├── WalletsModal.tsx
+│   │   └── index.tsx
+│   └── utils/                   # UI utilities
+│       ├── detectNetwork.ts
+│       └── fetchPrices.ts
+├── context/PortfolioContext.tsx # React context for portfolio data
+├── hooks/                       # Custom React hooks
+│   ├── useExternalAccounts.ts
+│   ├── useLedgerAccounts.ts
+│   ├── useWalletChartData.ts
+│   └── useWalletTransactions.ts
+├── integrations/                # Chain-specific balance/tx fetchers
+│   ├── bitcoin.ts
+│   ├── ethereum.ts
+│   └── solana.ts
+├── utils/                       # Shared helpers and API wrappers
+│   ├── api.ts
+│   ├── conversions.ts
+│   └── format.ts
+├── styles/                      # Tailwind and global styles
+│   └── globals.css
+├── public/                      # Static assets for the app
+│   ├── ads/
+│   │   ├── ad1.png
+│   │   ├── ad2.png
+│   │   └── ad3.png
+│   ├── assets/                  # Placeholder for Ledger UI fonts
+│   ├── icons/                   # Placeholder for crypto/UI icons
+│   ├── file.svg
+│   ├── globe.svg
+│   ├── next.svg
+│   ├── vercel.svg
+│   └── window.svg
+├── types/
+│   └── ledger.d.ts              # Ledger Live type definitions
+└── .gitignore                   # Git ignore rules
