@@ -1,0 +1,31 @@
+{
+    "$schema": "https://live-app-catalog.ledger.com/schema.json",
+    "id": "com.velcrafting.ledgersmart",
+    "name": "Ledger Smart",
+    "url": "http://localhost:3000/",
+    "homepageUrl": "http://localhost:3000/",
+    "platform": ["desktop"],
+    "apiVersion": "^2.0.0",
+    "manifestVersion": "2",
+    "branch": "stable",
+    "categories": ["portfolio"],
+    "currencies": ["ethereum", "solana"],
+    "content": {
+      "shortDescription": {
+        "en": "Cold Storage 🥶 · Hot Monitoring 🔥"
+      },
+      "description": {
+        "en": "Bridge your hardware and software wallets in one view—track read‑only balances & history for ETH, SOL, and BTC xPubs alongside Ledger accounts. Gain unified portfolio insights, security guidance, and direct upgrade paths into the Ledger ecosystem."
+      }
+    },
+    "permissions": [
+      "account.list",
+      "currency.list"
+    ],
+    "domains": [
+      "http://localhost:3000",
+      "https://api.etherscan.io",
+      "https://api.mainnet-beta.solana.com"
+    ],
+    "visibility": "complete"
+  }

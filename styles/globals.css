@@ -1,0 +1,17 @@
+/* styles/globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- Ledger Live dark theme basics --- */
+@layer base {
+  html, body, #__next {
+    @apply min-h-screen m-0 p-0 bg-neutral.c00 text-neutral.c100;
+    /* optional: smooth fonts */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+}
