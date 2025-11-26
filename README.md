@@ -108,4 +108,4 @@ Ledger Smart bridges the gap between cold storage and active awareness. It allow
 
 ✨ Credits
 
-Built during Ledger hackathon 2025 by Steven Pajewski, leveraging the excellent tools provided by Ledger.
+Built during Ledger hackathon 2025 by Steven Pajewski, leveraging the excellent open source tools and information provided by Ledger.
